@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUASK KekeGo — Campus Rides (Keke &amp; Bike)</title>
+  <meta name="description" content="FUASK KekeGo campus ride booking for Federal University of Applied Sciences, Kachia. Book Keke NAPEP or Bike rides, manage routes, and support SMS ride approvals." />
+  <meta property="og:title" content="FUASK KekeGo — Campus Rides" />
+  <meta property="og:description" content="Federal University of Applied Sciences, Kachia campus ride portal." />
+  <style>
+    :root {
+      --blue: #0b3d91;
+      --blue-dark: #072861;
+      --red: #d62828;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    header {
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue), var(--red));
+      color: #fff; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav button, .btn {
+      border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center;
+    }
+    nav button { background: rgba(255,255,255,0.16); color: #fff; }
+    nav button.active { background: #fff; color: var(--blue-dark); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-ghost { background: #eef2ff; color: var(--blue-dark); }
+    main { max-width: 1040px; margin: 18px auto; padding: 0 14px; display: grid; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    h2, h3 { margin: 0 0 10px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; color: var(--muted); }
+    input, select {
+      width: 100%; padding: 9px 10px; margin-top: 4px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 14px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+    .ticket { border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 10px; padding: 12px; margin-top: 10px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #fee2e2; color: var(--red); }
+    .muted { color: var(--muted); font-size: 13px; }
+    .hidden { display: none !important; }
+    footer { text-align: center; padding: 24px 14px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="36" height="28" viewBox="0 0 64 48" aria-hidden="true">
+        <rect x="4" y="10" width="34" height="22" rx="6" fill="#fff" />
+        <path d="M38 18h12l8 10v4H38z" fill="#ffd166" />
+        <circle cx="16" cy="37" r="6" fill="#111827" />
+        <circle cx="50" cy="37" r="6" fill="#111827" />
+      </svg>
+      <div>
+        <div>FUASK KekeGo</div>
+        <div style="font-size:11px;opacity:.9">Federal University of Applied Sciences, Kachia</div>
+      </div>
+    </div>
+    <nav>
+      <button data-view="student" class="active">Student</button>
+      <button data-view="rider">Rider</button>
+      <button data-view="admin">&#128737; Admin</button>
+      <button data-view="split">Split</button>
+      <button id="exportCsvBtn">Export CSV</button>
+      <button id="exportJsonBtn">Backup JSON</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="authCard" class="card">
+      <h3>Sign In / Quick Account (Email or Phone + PIN)</h3>
+      <p class="muted">Returning students and riders can sign in with only Email/Phone + PIN—no Matric or Plate number needed.</p>
+      <div class="grid-2">
+        <div>
+          <label>Role</label>
+          <select id="authRole">
+            <option value="student">Student
